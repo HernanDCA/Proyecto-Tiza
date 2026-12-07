@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="pizarron">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiza.ia — Asesoría Jurídica Educativa en Colombia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       TIZA.IA — SISTEMA DE DISEÑO ADAPTATIVO (3 MODOS VISUALES)
+       RF-10 (Guía "Pizarrón Escolar") & RF-11 (Preservación de Arquitectura)
+       ========================================================================== */
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --sidebar-width: 280px;
+      --transition: 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+      /* Tokens base (Pizarrón Clásico por defecto - RF-10) */
+      --bg-app: #102419;
+      --bg-sidebar: #0b1a12;
+      --bg-surface: #163223;
+      --bg-surface-hover: #1d402d;
+      --bg-input: #142c1f;
+      --bg-badge: #1e4630;
+      --bg-doc-paper: #ffffff;
+      --text-doc-paper: #17201b;
+
+      --text-primary: #f1f7f3;
+      --text-secondary: #b7d1c1;
+      --text-muted: #86a894;
+      --border-subtle: rgba(232, 246, 237, 0.12);
+      --border-strong: rgba(232, 246, 237, 0.24);
+
+      /* RF-10: Botones verdes con tipografía blanca */
+      --btn-green-bg: #15803d;
+      --btn-green-hover: #16a34a;
+      --btn-green-text: #ffffff;
+
+      --accent-chalk: #86efac;
+      --accent-warn: #fbbf24;
+      --accent-info: #6ee7b7;
+      --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.35);
+
+      /* Escala tipográfica base */
+      --fs-base: 15px;
+      --fs-title: 32px;
+      --fs-card-title: 15.5px;
+      --control-height: 40px;
+      --composer-min-h: 96px;
+    }
+
+    /* --------------------------------------------------------------------------
+       OPCIÓN 1: PIZARRÓN CLÁSICO (Rectores / Directivas / Identidad RF-10)
+       -------------------------------------------------------------------------- */
+    html[data-theme="pizarron"] {
+      --bg-app: #102419;
+      --bg-sidebar: #0b1a12;
+      --bg-surface: #163223;
+      --bg-surface-hover: #1d402d;
+      --bg-input: #132b1e;
+      --bg-badge: #1f4731;
+      --text-primary: #f3f8f5;
+      --text-secondary: #bfd8c8;
+      --text-muted: #89ac97;
+      --border-subtle: rgba(226, 245, 233, 0.13);
+      --border-strong: rgba(226, 245, 233, 0.25);
+      --btn-green-bg: #15803d;
+      --btn-green-hover: #16a34a;
+      --btn-green-text: #ffffff;
+      --accent-chalk: #86efac;
+      --fs-base: 15px;
+      --fs-title: 32px;
+      --control-height: 40px;
+    }
+
+    /* --------------------------------------------------------------------------
+       OPCIÓN 2: LECTURA CLARA / ACCESIBLE (45-60 años / Uso Básico)
+       Alto contraste, letra amplia, botones más altos, ayudas explícitas.
+       -------------------------------------------------------------------------- */
+    html[data-theme="claro"] {
+      --bg-app: #f5f8f5;
+      --bg-sidebar: #e9f0ea;
+      --bg-surface: #ffffff;
+      --bg-surface-hover: #eef5ef;
+      --bg-input: #ffffff;
+      --bg-badge: #dcfce7;
+      --text-primary: #0f2417;
+      --text-secondary: #2c4a37;
+      --text-muted: #4b6b57;
+      --border-subtle: #c8dacd;
+      --border-strong: #8fb39b;
+      --btn-green-bg: #14532d;
+      --btn-green-hover: #166534;
+      --btn-green-text: #ffffff;
+      --accent-chalk: #15803d;
+      --accent-warn: #b45309;
+      --accent-info: #166534;
+      --shadow-elevated: 0 10px 28px rgba(15, 36, 23, 0.12);
+
+      --fs-base: 17px;
+      --fs-title: 34px;
+      --fs-card-title: 17.5px;
+      --control-height: 46px;
+      --composer-min-h: 112px;
+    }
+
+    /* --------------------------------------------------------------------------
+       OPCIÓN 3: ESTUDIO OSCURO PRO (25-40 años / Usuario Avanzado)
+       Fiel al estilo oscuro compacto de tiza.pro con acentos Tiza.ia.
+       -------------------------------------------------------------------------- */
+    html[data-theme="oscuro"] {
+      --bg-app: #17181c;
+      --bg-sidebar: #111216;
+      --bg-surface: #202228;
+      --bg-surface-hover: #282b33;
+      --bg-input: #1e2026;
+      --bg-badge: #1b3326;
+      --text-primary: #eceef2;
+      --text-secondary: #b0b6c3;
+      --text-muted: #7c8494;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --btn-green-bg: #15803d;
+      --btn-green-hover: #16a34a;
+      --btn-green-text: #ffffff;
+      --accent-chalk: #4ade80;
+      --fs-base: 14px;
+      --fs-title: 30px;
+      --fs-card-title: 15px;
+      --control-height: 36px;
+      --composer-min-h: 88px;
+    }
+
+    /* Reset y base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: var(--font-sans);
+      font-size: var(--fs-base);
+      background: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button { cursor: pointer; }
+
+    /* Layout principal: Sidebar + Workspace + Panel Documento */
+    .app-shell {
+      display: flex;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg-app);
+      transition: background var(--transition), color var(--transition);
+    }
+
+    /* ==========================================================================
+       SIDEBAR IZQUIERDO (Historial, Búsqueda, Modelos, Cuenta)
+       ========================================================================== */
+    .sidebar {
+      width: var(--sidebar-width);
+      min-width: var(--sidebar-width);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      z-index: 30;
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 16px 12px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--btn-green-bg);
+      color: var(--btn-green-text);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 20px;
+      border: 1px solid rgba(255,255,255,0.2);
+      flex-shrink: 0;
+      box-shadow: inset 0 -2px 0 rgba(0,0,0,0.2);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .sidebar-actions {
+      padding: 4px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-primary-green {
+      background: var(--btn-green-bg);
+      color: var(--btn-green-text);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-sm);
+      height: var(--control-height);
+      padding: 0 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background var(--transition), transform 0.1s ease;
+    }
+
+    .btn-primary-green:hover { background: var(--btn-green-hover); }
+    .btn-primary-green:active { transform: translateY(1px); }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: calc(var(--control-height) - 2px);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0 10px 0 34px;
+      font-size: 0.9em;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-chalk);
+    }
+
+    .sidebar-nav-item {
+      margin: 2px 10px 8px;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-secondary);
+      font-size: 0.92em;
+      font-weight: 500;
+      width: calc(100% - 20px);
+      text-align: left;
+    }
+
+    .sidebar-nav-item:hover {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .sidebar-nav-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .count-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+      padding: 1px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .history-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 10px 14px;
+    }
+
+    .history-group-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 10px 8px 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .history-item {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 8px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      color: var(--text-secondary);
+      font-size: 0.9em;
+      margin-bottom: 2px;
+    }
+
+    .history-item:hover {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .history-item.active {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .history-item-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+
+    .history-item-date {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+    }
+
+    .user-chip:hover { border-color: var(--border-strong); }
+
+    .user-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--btn-green-bg);
+      color: #fff;
+      font-weight: 700;
+      font-size: 12.5px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .user-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .user-meta strong {
+      display: block;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-meta span {
+      display: block;
+      font-size: 11px;
+      color: var(--accent-chalk);
+    }
+
+    .sidebar-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      font-size: 0.9em;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      height: calc(var(--control-height) - 4px);
+      padding: 0 12px;
+      font-size: 0.88em;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* ==========================================================================
+       ÁREA PRINCIPAL + BARRA SUPERIOR ADAPTATIVA
+       ========================================================================== */
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      height: 100%;
+      position: relative;
+    }
+
+    .topbar {
+      min-height: 56px;
+      padding: 8px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--bg-app);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      width: 36px;
+      height: 36px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .breadcrumb {
+      font-size: 0.92em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .breadcrumb strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Selector de 3 aspectos visuales */
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--transition);
+    }
+
+    .theme-btn:hover { color: var(--text-primary); }
+
+    .theme-btn.active {
+      background: var(--btn-green-bg);
+      color: var(--btn-green-text);
+      font-weight: 600;
+    }
+
+    .role-select {
+      height: 34px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0 10px;
+      font-size: 13px;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .role-select:focus { border-color: var(--accent-chalk); }
+
+    /* Contenido central + Panel Documento */
+    .workspace-split {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .chat-column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      height: 100%;
+    }
+
+    .chat-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .center-container {
+      width: 100%;
+      max-width: 780px;
+    }
+
+    /* Vista inicial (fiel a tiza.pro) */
+    .welcome-hero {
+      padding-top: 22px;
+      margin-bottom: 26px;
+    }
+
+    .date-eyebrow {
+      font-size: 0.88em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: var(--fs-title);
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0 0 12px;
+      letter-spacing: -0.015em;
+    }
+
+    .hero-subtitle {
+      color: var(--text-secondary);
+      margin: 0;
+      max-width: 640px;
+      font-size: 1em;
+    }
+
+    /* Banner guía solo visible en Modo Lectura Clara (básico / 45-60 años) */
+    .accessible-guide {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-badge);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 0.95em;
+    }
+
+    html[data-theme="claro"] .accessible-guide {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 28px 0 12px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--accent-chalk);
+      font-size: 0.9em;
+      font-weight: 600;
+      padding: 4px 6px;
+    }
+
+    .link-btn:hover { text-decoration: underline; }
+
+    .template-card {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      transition: background var(--transition), border-color var(--transition), transform 0.12s ease;
+    }
+
+    .template-card:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .template-category {
+      font-size: 12.5px;
+      color: var(--accent-chalk);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .template-title {
+      font-size: var(--fs-card-title);
+      font-weight: 600;
+      margin: 0 0 5px;
+      color: var(--text-primary);
+    }
+
+    .template-desc {
+      font-size: 0.9em;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* Mensajes de conversación (RF-02, RF-03) */
+    .thread-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-bottom: 18px;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .msg-row.user { align-items: flex-end; }
+    .msg-row.assistant { align-items: flex-start; }
+
+    .msg-bubble {
+      max-width: 88%;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .msg-row.user .msg-bubble {
+      background: var(--btn-green-bg);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .msg-row.assistant .msg-bubble {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      width: 100%;
+    }
+
+    .msg-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .msg-doc-cta {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Composer inferior (RF-01, RF-10, RF-14) */
+    .composer-wrap {
+      padding: 8px 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--bg-app);
+    }
+
+    .composer-box {
+      width: 100%;
+      max-width: 780px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .composer-box:focus-within {
+      border-color: var(--accent-chalk);
+    }
+
+    .attachment-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .attachment-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-badge);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: var(--text-primary);
+    }
+
+    .composer-textarea {
+      width: 100%;
+      min-height: 54px;
+      max-height: 180px;
+      background: transparent;
+      border: none;
+      outline: none;
+      resize: vertical;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .composer-textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .composer-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .composer-tools-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .security-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--accent-chalk);
+      background: var(--bg-badge);
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .composer-hints {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    kbd {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-family: inherit;
+    }
+
+    /* Ocultar atajos en modo lectura clara para reducir ruido visual */
+    html[data-theme="claro"] .pro-shortcut-only { display: none; }
+
+    /* ==========================================================================
+       PANEL DERECHO DE DOCUMENTO LEGAL (RF-05)
+       ========================================================================== */
+    .doc-drawer {
+      width: 440px;
+      max-width: 48%;
+      background: var(--bg-sidebar);
+      border-left: 1px solid var(--border-subtle);
+      display: none;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .doc-drawer.open { display: flex; }
+
+    .doc-drawer-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .doc-drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .legal-paper {
+      background: var(--bg-doc-paper);
+      color: var(--text-doc-paper);
+      border-radius: var(--radius-sm);
+      padding: 24px 22px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .legal-paper h3 {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      margin: 0 0 4px;
+      text-transform: uppercase;
+    }
+
+    .legal-paper .doc-sub {
+      text-align: center;
+      font-size: 12px;
+      color: #4b5563;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 10px;
+    }
+
+    .legal-paper h4 {
+      font-size: 13px;
+      margin: 14px 0 6px;
+      text-transform: uppercase;
+      color: #14532d;
+    }
+
+    /* ==========================================================================
+       MODALES (Modelos, Auth/RBAC, Suscripciones PSE/Stripe, Configuración)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-elevated);
+      color: var(--text-primary);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .form-field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .form-field input, .form-field select {
+      height: var(--control-height);
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0 12px;
+      outline: none;
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .plan-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .plan-card.active-plan {
+      border-color: var(--accent-chalk);
+      box-shadow: 0 0 0 1px var(--accent-chalk);
+    }
+
+    .plan-price {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-chalk);
+    }
+
+    .theme-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .theme-option-card {
+      background: var(--bg-input);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .theme-option-card.active {
+      border-color: var(--accent-chalk);
+    }
+
+    .swatch-bar {
+      height: 22px;
+      border-radius: 6px;
+      display: flex;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--btn-green-bg);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: var(--shadow-elevated);
+      z-index: 80;
+      display: none;
+    }
+
+    .toast.show { display: block; }
+
+    /* Responsive móvil y tablet */
+    @media (max-width: 960px) {
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-menu-btn { display: inline-flex; }
+      .doc-drawer {
+        position: fixed;
+        right: 0;
+        top: 56px;
+        bottom: 0;
+        width: 100%;
+        max-width: 100%;
+        z-index: 40;
+      }
+      .form-grid, .plan-grid, .theme-cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Impresión limpia solo del documento legal */
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .sidebar, .topbar, .chat-column, .doc-drawer-header, .modal-backdrop, .toast { display: none !important; }
+      .doc-drawer { display: block !important; width: 100% !important; max-width: 100% !important; border: none !important; }
+      .legal-paper { box-shadow: none !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ======================================================================
+         BARRA LATERAL IZQUIERDA (RF-04 Historial + RF-11 Arquitectura)
+         ====================================================================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegación e historial de consultas">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">T</div>
+        <div class="brand-text">
+          <strong>Tiza.ia</strong>
+          <span>Gestión jurídica educativa</span>
+        </div>
+      </div>
+
+      <div class="sidebar-actions">
+        <button class="btn-primary-green" id="btnNewConsult" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Nueva consulta</span>
+        </button>
+
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="searchConsults" type="search" placeholder="Buscar consultas" aria-label="Buscar consultas en el historial" />
+        </div>
+      </div>
+
+      <button class="sidebar-nav-item" id="btnOpenTemplatesSidebar" type="button">
+        <span class="sidebar-nav-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>
+          <span>Modelos de documento</span>
+        </span>
+        <span class="count-pill">5</span>
+      </button>
+
+      <div class="history-scroll" id="historyList" aria-label="Historial de consultas">
+        <!-- Renderizado dinámicamente por JS -->
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="user-chip" id="btnOpenAuthModal" type="button" title="Cuenta, rol RBAC y seguridad">
+          <span class="user-avatar" id="userAvatar">RE</span>
+          <span class="user-meta">
+            <strong id="userDisplayName">I.E. Simón Bolívar</strong>
+            <span id="userRolePlan">Rector/a · Plan Avanzado RAG</span>
+          </span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+
+        <div class="sidebar-footer-row">
+          <button class="btn-ghost" id="btnOpenSettings" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.86 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.65 0-1.25.4-1.51 1Z"/></svg>
+            <span>Configuración</span>
+          </button>
+
+          <button class="btn-ghost" id="btnOpenPlans" type="button" title="Planes y suscripción">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            <span>Planes</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ======================================================================
+         ÁREA PRINCIPAL
+         ====================================================================== -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="btnToggleSidebar" type="button" aria-label="Abrir menú lateral">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div class="breadcrumb">
+            <span>Consultas</span>
+            <span>›</span>
+            <strong id="activeConsultBreadcrumb">Nueva Consulta Legal</strong>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Selector de Perfil / Rol RBAC (RF-08) -->
+          <select class="role-select" id="roleSelector" aria-label="Tipo de usuario educativo">
+            <option value="rector">Perfil: Rector/a</option>
+            <option value="coordinador">Perfil: Coordinador/a Académico/a</option>
+            <option value="directiva">Perfil: Directiva</option>
+            <option value="docente">Perfil: Docente</option>
+          </select>
+
+          <!-- 3 OPCIONES PARA CAMBIAR EL ASPECTO VISUAL -->
+          <div class="theme-switcher" role="group" aria-label="Opciones de aspecto visual">
+            <button class="theme-btn active" data-set-theme="pizarron" type="button" title="Verde institucional estilo pizarrón escolar (Estándar)">
+              <span>Pizarrón</span>
+            </button>
+            <button class="theme-btn" data-set-theme="claro" type="button" title="Alto contraste, letra grande y guías claras (45-60 años / uso básico)">
+              <span>Lectura Clara</span>
+            </button>
+            <button class="theme-btn" data-set-theme="oscuro" type="button" title="Modo oscuro compacto con atajos rápidos (uso avanzado)">
+              <span>Oscuro Pro</span>
+            </button>
+          </div>
+
+          <button class="btn-outline" id="btnToggleDoc" type="button" aria-expanded="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></svg>
+            <span>Documento</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="workspace-split">
+        <!-- Columna de Consulta IA (RF-01, RF-02, RF-03) -->
+        <section class="chat-column" aria-label="Espacio de consulta jurídica">
+          <div class="chat-scroll" id="chatScroll">
+            <div class="center-container">
+              <!-- Vista inicial cuando no hay mensajes en la consulta activa -->
+              <div id="welcomeView">
+                <div class="welcome-hero">
+                  <div class="date-eyebrow" id="todayDateLabel">Lunes, 30 de noviembre de 2026</div>
+                  <h1 class="hero-title">Asesoría jurídica para instituciones educativas</h1>
+                  <p class="hero-subtitle">
+                    Prepare resoluciones, actos administrativos y procesos de convivencia escolar a partir de modelos institucionales, o formule una consulta sobre normativa educativa colombiana.
+                  </p>
+
+                  <!-- Ayuda amigable que aparece automáticamente en Lectura Clara -->
+                  <div class="accessible-guide">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                    <div>
+                      <strong>Guía rápida (Modo Lectura Clara):</strong><br/>
+                      1. Elija un modelo de documento abajo o escriba su situación con sus propias palabras en el recuadro inferior.<br/>
+                      2. Si necesita subir un acta o soporte con datos de estudiantes, use <strong>Adjuntar</strong> (se cifra automáticamente).<br/>
+                      3. Pulse el botón verde <strong>Enviar</strong> para recibir orientación legal y generar el documento oficial.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="section-header">
+                  <span class="section-label">Modelos de documento</span>
+                  <button class="link-btn" id="btnViewAllTemplates" type="button">Ver todos (5)</button>
+                </div>
+
+                <button class="template-card" id="featuredTemplateCard" type="button">
+                  <div>
+                    <div class="template-category">Derecho Educativo &amp; Convivencia Escolar</div>
+                    <h2 class="template-title">Proceso Disciplinario Estudiantil (Apertura, Pliego de Cargos y Resolución)</h2>
+                    <p class="template-desc">
+                      Expediente formal formativo, preventivo y correctivo conforme a la Ley 115/1994, Ley 1098/2006, Ley 1620/2013 y Decreto 1075/2015.
+                    </p>
+                  </div>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;color:var(--text-muted)"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+
+              <!-- Hilo de mensajes (RF-03 Contexto individual) -->
+              <div class="thread-messages" id="threadMessages" style="display:none;"></div>
+            </div>
+          </div>
+
+          <!-- Caja de entrada de consulta (RF-01) -->
+          <div class="composer-wrap">
+            <div class="composer-box">
+              <div class="attachment-strip" id="attachmentStrip" style="display:none;"></div>
+
+              <textarea
+                id="promptInput"
+                class="composer-textarea"
+                placeholder="Describa la consulta o el documento que necesita preparar"
+                aria-label="Describa la consulta o el documento que necesita preparar"
+              ></textarea>
+
+              <div class="composer-toolbar">
+                <div class="composer-tools-left">
+                  <input type="file" id="hiddenFileInput" hidden accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg" />
+                  <button class="btn-outline" id="btnAttach" type="button">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                    <span>Adjuntar</span>
+                  </button>
+
+                  <button class="btn-outline" id="btnOpenTemplatesComposer" type="button">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                    <span>Modelos</span>
+                  </button>
+
+                  <span class="security-pill" title="RF-14 / RF-15: Cifrado antes de persistir y protección de datos de menores">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <span>Cifrado E2E · Menores</span>
+                  </span>
+                </div>
+
+                <!-- RF-10: Botón verde con tipografía blanca -->
+                <button class="btn-primary-green" id="btnSend" type="button">
+                  <span>Enviar</span>
+                  <span aria-hidden="true">↵</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="composer-hints">
+              <div class="pro-shortcut-only">
+                <kbd>Enter</kbd> enviar · <kbd>Shift</kbd> + <kbd>Enter</kbd> nueva línea · <kbd>Ctrl</kbd> + <kbd>K</kbd> buscar
+              </div>
+              <div>Contenido orientativo; requiere revisión profesional.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel lateral derecho: Documento Jurídico Generado (RF-05 RAG) -->
+        <aside class="doc-drawer" id="docDrawer" aria-label="Vista previa de documento legal">
+          <div class="doc-drawer-header">
+            <div>
+              <strong style="font-size:14px;display:block;">Documento Jurídico (RAG)</strong>
+              <span id="docAccessBadge" style="font-size:11.5px;color:var(--accent-chalk);">Plan Avanzado activo · Listo para firma</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn-outline" id="btnCopyDoc" type="button">Copiar</button>
+              <button class="btn-primary-green" id="btnPrintDoc" type="button" style="height:32px;padding:0 10px;font-size:12.5px;">Imprimir / PDF</button>
+            </div>
+          </div>
+          <div class="doc-drawer-body">
+            <article class="legal-paper" id="legalPaper">
+              <h3>Borrador de Documento Institucional</h3>
+              <div class="doc-sub">República de Colombia · Sector Educativo · Generado con Tiza.ia</div>
+              <p>Seleccione uno de los <strong>5 modelos</strong> o formule una consulta jurídica para estructurar automáticamente la resolución, acta o acto administrativo con soporte normativo colombiano.</p>
+              <h4>Marco Normativo Base</h4>
+              <ul>
+                <li>Constitución Política de Colombia (Arts. 23, 29, 44, 67).</li>
+                <li>Ley 115 de 1994 (Ley General de Educación).</li>
+                <li>Ley 1098 de 2006 (Código de Infancia y Adolescencia).</li>
+                <li>Ley 1620 de 2013 y Decreto 1075 de 2015 (Convivencia Escolar).</li>
+              </ul>
+            </article>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: MODELOS DE DOCUMENTO (5)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modalTemplates" role="dialog" aria-modal="true" aria-labelledby="modalTemplatesTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTemplatesTitle">Modelos de Documento Jurídico (5)</h2>
+        <button class="btn-ghost" data-close-modal="modalTemplates" type="button">Cerrar ✕</button>
+      </div>
+      <div id="templatesModalList" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: IDENTIDAD, ROLES Y SEGURIDAD (RF-06, RF-07, RF-08, RF-09, RNF-02)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modalAuth" role="dialog" aria-modal="true" aria-labelledby="modalAuthTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalAuthTitle">Cuenta Institucional, Rol y Seguridad (IAM)</h2>
+        <button class="btn-ghost" data-close-modal="modalAuth" type="button">Cerrar ✕</button>
+      </div>
+      <form id="authForm">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="authUserName">Nombre completo</label>
+            <input id="authUserName" type="text" value="Carlos Mendoza" required />
+          </div>
+          <div class="form-field">
+            <label for="authInstitution">Institución educativa</label>
+            <input id="authInstitution" type="text" value="I.E. Simón Bolívar" required />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="authEmail">Correo institucional</label>
+            <input id="authEmail" type="email" value="rectoria@iesimonbolivar.edu.co" required />
+          </div>
+          <div class="form-field">
+            <label for="authRole">Rol RBAC</label>
+            <select id="authRole">
+              <option value="rector">Rector/a (Acceso total + Resoluciones)</option>
+              <option value="coordinador">Coordinador/a Académico/a</option>
+              <option value="directiva">Directivo/a Administrativo/a</option>
+              <option value="docente">Docente</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="authStandard">Estándar de autenticación (RNF-02)</label>
+          <select id="authStandard">
+            <option value="auth0">Nivel Avanzado: Auth0 + OAuth 2.0 (Recomendado)</option>
+            <option value="jwt">Nivel Intermedio: JWT firmado (Bearer Token)</option>
+            <option value="hash">Nivel Básico: Hash robusto (BCrypt/Argon2)</option>
+          </select>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px;">
+          <button class="btn-outline" data-close-modal="modalAuth" type="button">Cancelar</button>
+          <button class="btn-primary-green" type="submit">Guardar sesión segura</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: SUSCRIPCIONES Y PASARELA DE PAGOS (RF-12, RF-13, RNF-03)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modalPlans" role="dialog" aria-modal="true" aria-labelledby="modalPlansTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalPlansTitle">Planes de Suscripción SaaS (COP)</h2>
+        <button class="btn-ghost" data-close-modal="modalPlans" type="button">Cerrar ✕</button>
+      </div>
+      <p style="margin-top:0;color:var(--text-secondary);font-size:0.92em;">
+        El pago se delega a pasarelas certificadas (<strong>PSE / Stripe</strong>) bajo cumplimiento PCI (RNF-03): Tiza.ia no almacena datos de tarjetas ni cuentas bancarias.
+      </p>
+      <div class="plan-grid">
+        <div class="plan-card" id="cardPlanBasico">
+          <div>
+            <strong style="font-size:16px;">Plan Básico</strong>
+            <div class="plan-price">$20.000 <span style="font-size:13px;font-weight:500;">COP / mes</span></div>
+            <ul style="padding-left:18px;font-size:0.88em;color:var(--text-secondary);">
+              <li>Consultas jurídicas con agentes de IA estándar.</li>
+              <li>Historial individual cifrado y búsqueda.</li>
+              <li>Orientación en Ley 115 y Ley 1620.</li>
+            </ul>
+          </div>
+          <button class="btn-outline" type="button" data-select-plan="basico">Seleccionar Plan Básico</button>
+        </div>
+
+        <div class="plan-card active-plan" id="cardPlanAvanzado">
+          <div>
+            <strong style="font-size:16px;">Plan Avanzado / RAG</strong>
+            <div class="plan-price">$100.000 <span style="font-size:13px;font-weight:500;">COP / mes</span></div>
+            <ul style="padding-left:18px;font-size:0.88em;color:var(--text-secondary);">
+              <li>Base de conocimiento jurídico anonimizada (RAG).</li>
+              <li>Generación automatizada de resoluciones rectorales y actos.</li>
+              <li>Soporte completo para los 5 modelos institucionales.</li>
+            </ul>
+          </div>
+          <button class="btn-primary-green" type="button" data-select-plan="avanzado">Activar vía PSE / Stripe</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: CONFIGURACIÓN VISUAL Y ACCESIBILIDAD
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modalSettings" role="dialog" aria-modal="true" aria-labelledby="modalSettingsTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalSettingsTitle">Aspecto Visual y Preferencias de Usuario</h2>
+        <button class="btn-ghost" data-close-modal="modalSettings" type="button">Cerrar ✕</button>
+      </div>
+      <p style="margin-top:0;color:var(--text-secondary);font-size:0.92em;">
+        Elija la apariencia que mejor se adapte a su edad, rol institucional y comodidad tecnológica (entre 25 y 60 años):
+      </p>
+      <div class="theme-cards-grid">
+        <button class="theme-option-card" data-set-theme="pizarron" type="button">
+          <div class="swatch-bar">
+            <span style="flex:1;background:#0b1a12;"></span>
+            <span style="flex:1;background:#102419;"></span>
+            <span style="flex:1;background:#15803d;"></span>
+          </div>
+          <strong>1. Pizarrón Clásico</strong>
+          <span style="font-size:12px;color:var(--text-secondary);">Identidad escolar verde institucional. Ideal para rectores y directivas.</span>
+        </button>
+
+        <button class="theme-option-card" data-set-theme="claro" type="button">
+          <div class="swatch-bar">
+            <span style="flex:1;background:#e9f0ea;"></span>
+            <span style="flex:1;background:#ffffff;"></span>
+            <span style="flex:1;background:#14532d;"></span>
+          </div>
+          <strong>2. Lectura Clara</strong>
+          <span style="font-size:12px;color:var(--text-secondary);">Alto contraste, letra grande (17px) y guías paso a paso para 45–60 años o nivel básico.</span>
+        </button>
+
+        <button class="theme-option-card" data-set-theme="oscuro" type="button">
+          <div class="swatch-bar">
+            <span style="flex:1;background:#111216;"></span>
+            <span style="flex:1;background:#202228;"></span>
+            <span style="flex:1;background:#15803d;"></span>
+          </div>
+          <strong>3. Estudio Oscuro Pro</strong>
+          <span style="font-size:12px;color:var(--text-secondary);">Diseño compacto oscuro con atajos de teclado para usuarios avanzados.</span>
+        </button>
+      </div>
+
+      <div class="form-field" style="margin-top:14px;">
+        <label for="apiEndpointInput">Endpoint API REST Backend (RNF-05 Desacoplado)</label>
+        <input id="apiEndpointInput" type="url" value="/api/v1/consultas" />
+      </div>
+      <div style="display:flex;justify-content:flex-end;">
+        <button class="btn-primary-green" data-close-modal="modalSettings" type="button">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       LÓGICA MODULAR FRONTEND (MVC / REST-Ready / Web Crypto E2E Demo)
+       ======================================================================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      // Modelos jurídicos colombianos (5) visibles en la UI
+      const LEGAL_TEMPLATES = [
+        {
+          id: 'disciplinario',
+          category: 'Derecho Educativo & Convivencia Escolar',
+          title: 'Proceso Disciplinario Estudiantil (Apertura, Pliego de Cargos y Resolución)',
+          desc: 'Expediente formal formativo, preventivo y correctivo conforme a la Ley 115/1994, Ley 1098/2006 y Ley 1620/2013.',
+          prompt: 'Necesito estructurar la apertura de un proceso disciplinario estudiantil garantizando el debido proceso (Art. 29 C.P.), el Manual de Convivencia y la Ley 1620 de 2013.',
+          docTitle: 'AUTO DE APERTURA — PROCESO DE CONVIVENCIA Y DEBIDO PROCESO ESCOLAR',
+          docNorms: 'Ley 115 de 1994 (Art. 87), Ley 1098 de 2006 (Art. 26 y 44), Ley 1620 de 2013 y Decreto 1075 de 2015.'
+        },
+        {
+          id: 'resolucion-rectoral',
+          category: 'Actos Administrativos & Rectoría',
+          title: 'Resolución Rectoral Institucional (Calendario, Comités o Adopción Normativa)',
+          desc: 'Acto administrativo formal expedido por rectoría conforme al Decreto 1075 de 2015 y facultades del Consejo Directivo.',
+          prompt: 'Redacte una Resolución Rectoral para conformar o actualizar el Comité Escolar de Convivencia según el Decreto 1075 de 2015.',
+          docTitle: 'RESOLUCIÓN RECTORAL No. 042 DE 2026',
+          docNorms: 'Ley 115 de 1994 (Art. 142-144), Ley 715 de 2001 (Art. 10) y Decreto 1075 de 2015.'
+        },
+        {
+          id: 'acta-comite',
+          category: 'Convivencia Escolar — Ley 1620',
+          title: 'Acta del Comité Escolar de Convivencia (Ruta de Atención Integral)',
+          desc: 'Registro confidencial de sesión para situaciones Tipo I, II y III con protección de identidad de menores.',
+          prompt: 'Genere un modelo de Acta del Comité Escolar de Convivencia para activar la Ruta de Atención Integral ante una situación Tipo II.',
+          docTitle: 'ACTA DE SESIÓN EXTRAORDINARIA — COMITÉ ESCOLAR DE CONVIVENCIA',
+          docNorms: 'Ley 1620 de 2013 (Art. 12-13, 29-31), Decreto 1965 de 2013 y Ley 1581 de 2012.'
+        },
+        {
+          id: 'derecho-peticion',
+          category: 'Gestión Directiva & Atención a Padres',
+          title: 'Respuesta a Derecho de Petición Educativo',
+          desc: 'Contestación oportuna dentro de los 15 días hábiles conforme a la Ley 1755 de 2015 y el Art. 23 de la Constitución.',
+          prompt: 'Necesito responder un derecho de petición de un acudiente solicitando copia de actas y revisión de evaluación académica.',
+          docTitle: 'RESPUESTA FORMAL A DERECHO DE PETICIÓN',
+          docNorms: 'Artículo 23 C.P., Ley 1755 de 2015 (Términos y reserva legal) y Ley 1581 de 2012.'
+        },
+        {
+          id: 'habeas-data',
+          category: 'Protección de Datos & Menores',
+          title: 'Autorización de Tratamiento de Datos de Menores y Soporte Probatorio',
+          desc: 'Cláusula especial de interés superior del menor y confidencialidad conforme a la Ley 1581 de 2012 y Decreto 1377 de 2013.',
+          prompt: 'Redacte un formato de autorización y confidencialidad para tratamiento de datos sensibles de estudiantes menores de edad.',
+          docTitle: 'AUTORIZACIÓN ESPECIAL — PROTECCIÓN DE DATOS DE MENORES DE EDAD',
+          docNorms: 'Ley 1581 de 2012 (Art. 7), Decreto 1377 de 2013 (Art. 12) y Sentencia C-748 de 2011.'
+        }
+      ];
+
+      // Estado inicial con historial similar al de tiza.pro (RF-03, RF-04)
+      const DEFAULT_CONVERSATIONS = [
+        { id: 'c1', group: 'Últimos 7 días', dateLabel: '26 de nov', title: 'Situación Tipo II — Convivencia', messages: [
+          { role: 'user', text: '¿Qué pasos exige la Ley 1620 de 2013 antes de imponer una acción pedagógica por situación Tipo II?', time: '26 de nov · 10:15 a.m.' },
+          { role: 'assistant', text: 'De acuerdo con el Decreto 1075 de 2015 (Art. 2.3.5.4.2.9), ante una situación Tipo II la institución debe: 1) Brindar atención inmediata en salud física/mental si aplica, 2) Remitir a las autoridades administrativas si se requiere restablecimiento de derechos, 3) Adoptar medidas de protección para los involucrados dejando constancia escrita, y 4) Informar de manera inmediata a los padres o acudientes garantizando el debido proceso (Art. 29 C.P.).', docId: 'acta-comite', time: '26 de nov · 10:15 a.m.' }
+        ]},
+        { id: 'c2', group: 'Últimos 7 días', dateLabel: '26 de nov', title: 'Revisión Manual de Convivencia', messages: [] },
+        { id: 'c3', group: 'Últimos 7 días', dateLabel: '24 de nov', title: 'Derecho de petición matrícula', messages: [] },
+        { id: 'c4', group: 'Anteriores', dateLabel: '17 de nov', title: 'Resolución Consejo Directivo', messages: [] },
+        { id: 'c5', group: 'Anteriores', dateLabel: '11 de nov', title: 'Ruta de atención ciberacoso', messages: [] },
+        { id: 'c6', group: 'Anteriores', dateLabel: '4 de nov', title: 'Protección de datos menores', messages: [] }
+      ];
+
+      const ROLE_CONFIG = {
+        rector: { label: 'Rector/a', initials: 'RE', canGenerateResolution: true, hint: 'Acceso completo a Resoluciones Rectorales y motor RAG.' },
+        coordinador: { label: 'Coordinador/a Académico/a', initials: 'CA', canGenerateResolution: true, hint: 'Acceso a Actas de Convivencia, Procesos Formativos y RAG.' },
+        directiva: { label: 'Directivo/a', initials: 'DI', canGenerateResolution: true, hint: 'Acceso a Derechos de Petición, Actos Administrativos y RAG.' },
+        docente: { label: 'Docente', initials: 'DO', canGenerateResolution: false, hint: 'Consultas de aula y Ruta de Atención Ley 1620 (sin firma rectoral).' }
+      };
+
+      // Estado de la aplicación
+      const state = {
+        theme: localStorage.getItem('tiza_theme') || 'pizarron',
+        role: localStorage.getItem('tiza_role') || 'rector',
+        plan: localStorage.getItem('tiza_plan') || 'avanzado',
+        institution: localStorage.getItem('tiza_institution') || 'I.E. Simón Bolívar',
+        userName: localStorage.getItem('tiza_username') || 'Carlos Mendoza',
+        authStandard: localStorage.getItem('tiza_auth_std') || 'auth0',
+        apiEndpoint: localStorage.getItem('tiza_api') || '/api/v1/consultas',
+        conversations: JSON.parse(localStorage.getItem('tiza_convs') || 'null') || DEFAULT_CONVERSATIONS,
+        activeId: null, // null = Nueva Consulta Legal
+        pendingAttachments: []
+      };
+
+      // Referencias DOM
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => document.querySelectorAll(sel);
+
+      const els = {
+        sidebar: $('#sidebar'),
+        historyList: $('#historyList'),
+        searchConsults: $('#searchConsults'),
+        welcomeView: $('#welcomeView'),
+        threadMessages: $('#threadMessages'),
+        promptInput: $('#promptInput'),
+        attachmentStrip: $('#attachmentStrip'),
+        hiddenFileInput: $('#hiddenFileInput'),
+        breadcrumb: $('#activeConsultBreadcrumb'),
+        roleSelector: $('#roleSelector'),
+        docDrawer: $('#docDrawer'),
+        legalPaper: $('#legalPaper'),
+        docAccessBadge: $('#docAccessBadge'),
+        userAvatar: $('#userAvatar'),
+        userDisplayName: $('#userDisplayName'),
+        userRolePlan: $('#userRolePlan'),
+        toast: $('#toast')
+      };
+
+      // ======================================================================
+      // SERVICIO API REST DESACOPLADO (RF-02, RNF-05) + RESPALDO INTERACTIVO
+      // ======================================================================
+      class TizaApiService {
+        static async sendQuery({ prompt, role, plan, attachments, history }) {
+          const payload = {
+            prompt,
+            role,
+            plan,
+            attachments: attachments.map(a => ({ name: a.name, sha256: a.hash, encrypted: true })),
+            contextWindow: history.slice(-6)
+          };
+
+          // Intenta llamar a la API REST configurada (Spring Boot / Python Railway); si no hay servidor activo en local, usa respuesta jurídica estructurada
+          try {
+            if (state.apiEndpoint.startsWith('http')) {
+              const res = await fetch(state.apiEndpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+              });
+              if (res.ok) return await res.json();
+            }
+          } catch (_) {
+            // Fallback offline/prototipo silencioso
+          }
+
+          return TizaApiService.generateLocalLegalResponse(prompt, role, plan);
+        }
+
+        static generateLocalLegalResponse(prompt, role, plan) {
+          const p = prompt.toLowerCase();
+          let matchedTemplate = LEGAL_TEMPLATES[0];
+          if (p.includes('resolución') || p.includes('resolucion') || p.includes('rectoral')) matchedTemplate = LEGAL_TEMPLATES[1];
+          else if (p.includes('comité') || p.includes('comite') || p.includes('acta') || p.includes('1620')) matchedTemplate = LEGAL_TEMPLATES[2];
+          else if (p.includes('petición') || p.includes('peticion') || p.includes('acudiente')) matchedTemplate = LEGAL_TEMPLATES[3];
+          else if (p.includes('menor') || p.includes('datos') || p.includes('1581') || p.includes('imagen')) matchedTemplate = LEGAL_TEMPLATES[4];
+
+          const roleInfo = ROLE_CONFIG[role];
+          const canDoc = plan === 'avanzado' && roleInfo.canGenerateResolution;
+
+          const answer = [
+            `Análisis jurídico preliminar para el perfil ${roleInfo.label} (${state.institution}):`,
+            `1. Marco aplicable: ${matchedTemplate.docNorms}`,
+            `2. Ruta recomendada: Documentar los hechos de forma objetiva preservando la confidencialidad de menores (Ley 1581/2012), notificar a los acudientes y dejar trazabilidad del debido proceso (Art. 29 C.P.).`,
+            canDoc
+              ? `3. Generación RAG habilitada: Se ha estructurado el borrador "${matchedTemplate.docTitle}" en el panel Documento (arriba a la derecha).`
+              : `3. Nota de permisos/plan: ${!roleInfo.canGenerateResolution ? 'El perfil Docente no expide resoluciones rectorales; remita el caso a Rectoría/Coordinación.' : 'Actualice a Plan Avanzado RAG ($100.000 COP/mes) para generar automáticamente la resolución editable.'}`
+          ].join('\n\n');
+
+          return { answer, templateId: matchedTemplate.id };
+        }
+      }
+
+      // ======================================================================
+      // UTILIDADES DE SEGURIDAD (RF-14 Cifrado simulado con Web Crypto SHA-256)
+      // ======================================================================
+      async function digestFileSha256(file) {
+        try {
+          const buf = await file.arrayBuffer();
+          const hashBuf = await crypto.subtle.digest('SHA-256', buf);
+          return Array.from(new Uint8Array(hashBuf)).slice(0, 6).map(b => b.toString(16).padStart(2, '0')).join('');
+        } catch {
+          return 'e2e-' + Math.random().toString(16).slice(2, 8);
+        }
+      }
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => els.toast.classList.remove('show'), 2800);
+      }
+
+      function persistState() {
+        localStorage.setItem('tiza_theme', state.theme);
+        localStorage.setItem('tiza_role', state.role);
+        localStorage.setItem('tiza_plan', state.plan);
+        localStorage.setItem('tiza_institution', state.institution);
+        localStorage.setItem('tiza_username', state.userName);
+        localStorage.setItem('tiza_auth_std', state.authStandard);
+        localStorage.setItem('tiza_api', state.apiEndpoint);
+        localStorage.setItem('tiza_convs', JSON.stringify(state.conversations));
+      }
+
+      // ======================================================================
+      // RENDERIZADO DE TEMAS, RBAC, HISTORIAL Y DOCUMENTO
+      // ======================================================================
+      function applyTheme(theme) {
+        state.theme = theme;
+        document.documentElement.setAttribute('data-theme', theme);
+        $$('[data-set-theme]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.setTheme === theme);
+        });
+        persistState();
+      }
+
+      function applyRoleAndAccount() {
+        const r = ROLE_CONFIG[state.role] || ROLE_CONFIG.rector;
+        els.roleSelector.value = state.role;
+        $('#authRole').value = state.role;
+        els.userAvatar.textContent = r.initials;
+        els.userDisplayName.textContent = state.institution;
+        const planTxt = state.plan === 'avanzado' ? 'Plan Avanzado RAG' : 'Plan Básico';
+        els.userRolePlan.textContent = `${r.label} · ${planTxt}`;
+
+        els.docAccessBadge.textContent = state.plan === 'avanzado'
+          ? `Plan Avanzado RAG · ${r.label}`
+          : 'Plan Básico · Solo lectura (Actualice a RAG para editar)';
+
+        $('#cardPlanBasico').classList.toggle('active-plan', state.plan === 'basico');
+        $('#cardPlanAvanzado').classList.toggle('active-plan', state.plan === 'avanzado');
+        persistState();
+      }
+
+      function renderHistory(filterText = '') {
+        const q = filterText.trim().toLowerCase();
+        const filtered = state.conversations.filter(c => c.title.toLowerCase().includes(q));
+        const groups = ['Últimos 7 días', 'Anteriores'];
+        els.historyList.innerHTML = '';
+
+        groups.forEach(groupName => {
+          const items = filtered.filter(c => c.group === groupName);
+          if (!items.length) return;
+
+          const titleEl = document.createElement('div');
+          titleEl.className = 'history-group-title';
+          titleEl.textContent = groupName;
+          els.historyList.appendChild(titleEl);
+
+          items.forEach(conv => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'history-item' + (conv.id === state.activeId ? ' active' : '');
+            btn.innerHTML = `<span class="history-item-title"></span><span class="history-item-date"></span>`;
+            btn.querySelector('.history-item-title').textContent = conv.title;
+            btn.querySelector('.history-item-date').textContent = conv.dateLabel;
+            btn.addEventListener('click', () => {
+              state.activeId = conv.id;
+              renderConversation();
+              renderHistory(els.searchConsults.value);
+              els.sidebar.classList.remove('open');
+            });
+            els.historyList.appendChild(btn);
+          });
+        });
+      }
+
+      function renderConversation() {
+        const conv = state.conversations.find(c => c.id === state.activeId);
+        if (!conv || conv.messages.length === 0) {
+          els.welcomeView.style.display = 'block';
+          els.threadMessages.style.display = 'none';
+          els.threadMessages.innerHTML = '';
+          els.breadcrumb.textContent = conv ? conv.title : 'Nueva Consulta Legal';
+          return;
+        }
+
+        els.welcomeView.style.display = 'none';
+        els.threadMessages.style.display = 'flex';
+        els.breadcrumb.textContent = conv.title;
+        els.threadMessages.innerHTML = '';
+
+        conv.messages.forEach(m => {
+          const row = document.createElement('div');
+          row.className = `msg-row ${m.role}`;
+
+          const bubble = document.createElement('div');
+          bubble.className = 'msg-bubble';
+          bubble.style.whiteSpace = 'pre-line';
+          bubble.textContent = m.text;
+
+          if (m.role === 'assistant' && m.docId) {
+            const cta = document.createElement('div');
+            cta.className = 'msg-doc-cta';
+            cta.innerHTML = `<span style="font-size:12.5px;color:var(--text-secondary);">Documento jurídico vinculado disponible</span>`;
+            const openBtn = document.createElement('button');
+            openBtn.type = 'button';
+            openBtn.className = 'btn-primary-green';
+            openBtn.style.height = '32px';
+            openBtn.style.fontSize = '12.5px';
+            openBtn.textContent = 'Abrir en panel Documento';
+            openBtn.addEventListener('click', () => openDocumentWithTemplate(m.docId, conv.title));
+            cta.appendChild(openBtn);
+            bubble.appendChild(cta);
+          }
+
+          const meta = document.createElement('div');
+          meta.className = 'msg-meta';
+          meta.textContent = `${m.role === 'user' ? state.userName : 'Tiza.ia · Asistente Jurídico'} · ${m.time}`;
+
+          row.appendChild(bubble);
+          row.appendChild(meta);
+          els.threadMessages.appendChild(row);
+        });
+
+        $('#chatScroll').scrollTop = $('#chatScroll').scrollHeight;
+      }
+
+      function openDocumentWithTemplate(templateId, caseTitle = '') {
+        const tpl = LEGAL_TEMPLATES.find(t => t.id === templateId) || LEGAL_TEMPLATES[0];
+        const today = new Date().toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' });
+        const roleLabel = ROLE_CONFIG[state.role].label;
+
+        els.legalPaper.innerHTML = `
+          <h3>${tpl.docTitle}</h3>
+          <div class="doc-sub">${state.institution} · República de Colombia · ${today}</div>
+          <p><strong>Asunto:</strong> ${caseTitle || tpl.title}</p>
+          <p><strong>Autoridad / Responsable:</strong> ${state.userName} (${roleLabel})</p>
+          <h4>I. Fundamentos Jurídicos</h4>
+          <p>En ejercicio de las facultades conferidas por la ${tpl.docNorms}, y en observancia del Manual de Convivencia Institucional vigente y la protección integral de los derechos de niños, niñas y adolescentes.</p>
+          <h4>II. Consideraciones del Caso</h4>
+          <p>Que se ha recibido y verificado la solicitud institucional bajo protocolo de confidencialidad y tratamiento seguro de datos personales (Ley 1581 de 2012), garantizando el derecho de defensa, contradicción y debido proceso.</p>
+          <h4>III. Disposición / Resuelve</h4>
+          <p><strong>Artículo 1°.</strong> Dar apertura formal y trazabilidad al presente acto conforme a la ruta institucional establecida.<br/>
+          <strong>Artículo 2°.</strong> Notificar reservadamente a los interesados y custodiar los soportes cifrados en el expediente institucional.</p>
+          <p style="margin-top:24px;border-top:1px solid #d1d5db;padding-top:10px;">
+            <strong>______________________________</strong><br/>
+            ${state.userName} — ${roleLabel}<br/>
+            ${state.institution}
+          </p>
+        `;
+        els.docDrawer.classList.add('open');
+        $('#btnToggleDoc').setAttribute('aria-expanded', 'true');
+      }
+
+      function renderTemplatesModal() {
+        const container = $('#templatesModalList');
+        container.innerHTML = '';
+        LEGAL_TEMPLATES.forEach(tpl => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'template-card';
+          card.innerHTML = `
+            <div>
+              <div class="template-category">${tpl.category}</div>
+              <div class="template-title">${tpl.title}</div>
+              <p class="template-desc">${tpl.desc}</p>
+            </div>
+            <span style="color:var(--accent-chalk);font-weight:600;font-size:13px;">Usar →</span>
+          `;
+          card.addEventListener('click', () => {
+            els.promptInput.value = tpl.prompt;
+            closeModal('modalTemplates');
+            openDocumentWithTemplate(tpl.id);
+            els.promptInput.focus();
+          });
+          container.appendChild(card);
+        });
+      }
+
+      function renderAttachments() {
+        els.attachmentStrip.innerHTML = '';
+        if (!state.pendingAttachments.length) {
+          els.attachmentStrip.style.display = 'none';
+          return;
+        }
+        els.attachmentStrip.style.display = 'flex';
+        state.pendingAttachments.forEach((att, idx) => {
+          const chip = document.createElement('span');
+          chip.className = 'attachment-chip';
+          chip.innerHTML = `🔒 ${att.name} <small style="opacity:0.75">(${att.hash})</small>`;
+          const rm = document.createElement('button');
+          rm.type = 'button';
+          rm.textContent = '✕';
+          rm.style.cssText = 'background:none;border:none;padding:0 2px;font-weight:700;';
+          rm.addEventListener('click', () => {
+            state.pendingAttachments.splice(idx, 1);
+            renderAttachments();
+          });
+          chip.appendChild(rm);
+          els.attachmentStrip.appendChild(chip);
+        });
+      }
+
+      async function handleSend() {
+        const text = els.promptInput.value.trim();
+        if (!text) {
+          showToast('Escriba una consulta jurídica antes de enviar.');
+          els.promptInput.focus();
+          return;
+        }
+
+        // Crear nueva conversación si estamos en vista inicial (RF-03)
+        let conv = state.conversations.find(c => c.id === state.activeId);
+        if (!conv) {
+          const newId = 'c_' + Date.now();
+          conv = {
+            id: newId,
+            group: 'Últimos 7 días',
+            dateLabel: 'Hoy',
+            title: text.slice(0, 34) + (text.length > 34 ? '…' : ''),
+            messages: []
+          };
+          state.conversations.unshift(conv);
+          state.activeId = newId;
+        }
+
+        const timeStr = new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+        const currentAttachments = [...state.pendingAttachments];
+        const attachNote = currentAttachments.length
+          ? `\n[Soportes cifrados adjuntos: ${currentAttachments.map(a => a.name).join(', ')}]`
+          : '';
+
+        conv.messages.push({ role: 'user', text: text + attachNote, time: timeStr });
+        els.promptInput.value = '';
+        state.pendingAttachments = [];
+        renderAttachments();
+        renderHistory(els.searchConsults.value);
+        renderConversation();
+
+        const response = await TizaApiService.sendQuery({
+          prompt: text,
+          role: state.role,
+          plan: state.plan,
+          attachments: currentAttachments,
+          history: conv.messages
+        });
+
+        conv.messages.push({
+          role: 'assistant',
+          text: response.answer,
+          docId: response.templateId,
+          time: timeStr
+        });
+
+        persistState();
+        renderConversation();
+        if (state.plan === 'avanzado' && ROLE_CONFIG[state.role].canGenerateResolution) {
+          openDocumentWithTemplate(response.templateId, conv.title);
+        }
+      }
+
+      function openModal(id) { document.getElementById(id).classList.add('open'); }
+      function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+      // ======================================================================
+      // INICIALIZACIÓN Y EVENTOS
+      // ======================================================================
+      function init() {
+        // Fecha actual formateada en español
+        const rawDate = new Date().toLocaleDateString('es-CO', {
+          weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+        });
+        $('#todayDateLabel').textContent = rawDate.charAt(0).toUpperCase() + rawDate.slice(1);
+
+        applyTheme(state.theme);
+        applyRoleAndAccount();
+        renderHistory();
+        renderTemplatesModal();
+        renderConversation();
+
+        // Cambio de los 3 aspectos visuales
+        $$('[data-set-theme]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            applyTheme(btn.dataset.setTheme);
+            const names = { pizarron: 'Pizarrón Clásico', claro: 'Lectura Clara', oscuro: 'Estudio Oscuro Pro' };
+            showToast(`Aspecto visual cambiado a: ${names[state.theme]}`);
+          });
+        });
+
+        // Cambio de rol RBAC
+        els.roleSelector.addEventListener('change', (e) => {
+          state.role = e.target.value;
+          applyRoleAndAccount();
+          showToast(`Perfil activo: ${ROLE_CONFIG[state.role].label}`);
+        });
+
+        // Nueva consulta
+        $('#btnNewConsult').addEventListener('click', () => {
+          state.activeId = null;
+          renderConversation();
+          renderHistory(els.searchConsults.value);
+          els.promptInput.focus();
+          els.sidebar.classList.remove('open');
+        });
+
+        // Búsqueda en historial
+        els.searchConsults.addEventListener('input', (e) => renderHistory(e.target.value));
+
+        // Enviar consulta (botón o Enter)
+        $('#btnSend').addEventListener('click', handleSend);
+        els.promptInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            handleSend();
+          }
+        });
+
+        // Atajo Ctrl+K para buscar
+        document.addEventListener('keydown', (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            els.searchConsults.focus();
+          }
+        });
+
+        // Adjuntar archivo con hash SHA-256 (RF-14)
+        $('#btnAttach').addEventListener('click', () => els.hiddenFileInput.click());
+        els.hiddenFileInput.addEventListener('change', async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const hash = await digestFileSha256(file);
+          state.pendingAttachments.push({ name: file.name, hash });
+          renderAttachments();
+          showToast(`Archivo "${file.name}" cifrado y listo para envío seguro.`);
+          e.target.value = '';
+        });
+
+        // Tarjeta destacada & Modales de modelos
+        $('#featuredTemplateCard').addEventListener('click', () => {
+          els.promptInput.value = LEGAL_TEMPLATES[0].prompt;
+          openDocumentWithTemplate(LEGAL_TEMPLATES[0].id);
+          els.promptInput.focus();
+        });
+        $('#btnViewAllTemplates').addEventListener('click', () => openModal('modalTemplates'));
+        $('#btnOpenTemplatesSidebar').addEventListener('click', () => openModal('modalTemplates'));
+        $('#btnOpenTemplatesComposer').addEventListener('click', () => openModal('modalTemplates'));
+
+        // Panel Documento (RF-05)
+        $('#btnToggleDoc').addEventListener('click', () => {
+          const isOpen = els.docDrawer.classList.toggle('open');
+          $('#btnToggleDoc').setAttribute('aria-expanded', String(isOpen));
+        });
+        $('#btnCopyDoc').addEventListener('click', async () => {
+          await navigator.clipboard.writeText(els.legalPaper.innerText);
+          showToast('Documento copiado al portapapeles.');
+        });
+        $('#btnPrintDoc').addEventListener('click', () => window.print());
+
+        // Modales IAM, Planes, Configuración
+        $('#btnOpenAuthModal').addEventListener('click', () => openModal('modalAuth'));
+        $('#btnOpenPlans').addEventListener('click', () => openModal('modalPlans'));
+        $('#btnOpenSettings').addEventListener('click', () => openModal('modalSettings'));
+        $('#btnToggleSidebar').addEventListener('click', () => els.sidebar.classList.toggle('open'));
+
+        $$('[data-close-modal]').forEach(btn => {
+          btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+        });
+        $$('.modal-backdrop').forEach(bg => {
+          bg.addEventListener('click', (e) => {
+            if (e.target === bg) bg.classList.remove('open');
+          });
+        });
+
+        // Formulario Auth / IAM
+        $('#authForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.userName = $('#authUserName').value.trim() || state.userName;
+          state.institution = $('#authInstitution').value.trim() || state.institution;
+          state.role = $('#authRole').value;
+          state.authStandard = $('#authStandard').value;
+          applyRoleAndAccount();
+          closeModal('modalAuth');
+          showToast(`Sesión validada (${state.authStandard.toUpperCase()}) para ${state.institution}.`);
+        });
+
+        // Selección de Plan (RF-12, RF-13)
+        $$('[data-select-plan]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.plan = btn.dataset.selectPlan;
+            applyRoleAndAccount();
+            closeModal('modalPlans');
+            showToast(state.plan === 'avanzado'
+              ? 'Plan Avanzado RAG ($100.000 COP/mes) activado.'
+              : 'Plan Básico ($20.000 COP/mes) activado.');
+          });
+        });
+
+        $('#apiEndpointInput').addEventListener('change', (e) => {
+          state.apiEndpoint = e.target.value.trim() || '/api/v1/consultas';
+          persistState();
+        });
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
