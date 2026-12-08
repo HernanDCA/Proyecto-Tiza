@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="pizarron">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiza.ia — Asesoría Jurídica Educativa en Colombia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+
+  <!-- Hojas de estilo separadas -->
+  <link rel="stylesheet" href="../css/themes.css" />
+  <link rel="stylesheet" href="../css/styles.css" />
+
+  <!-- Scripts modulares diferidos (compatibles con file:// y HTTP) -->
+  <script defer src="../js/data.js"></script>
+  <script defer src="../js/apiService.js"></script>
+  <script defer src="../js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ======================================================================
+         BARRA LATERAL IZQUIERDA (RF-04 Historial + RF-11 Arquitectura)
+         ====================================================================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegación e historial de consultas">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">T</div>
+        <div class="brand-text">
+          <strong>Tiza.ia</strong>
+          <span>Gestión jurídica educativa</span>
+        </div>
+      </div>
+
+      <div class="sidebar-actions">
+        <button class="btn-primary-green" id="btnNewConsult" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Nueva consulta</span>
+        </button>
+
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="searchConsults" type="search" placeholder="Buscar consultas" aria-label="Buscar consultas en el historial" />
+        </div>
+      </div>
+
+      <button class="sidebar-nav-item" id="btnOpenTemplatesSidebar" type="button">
+        <span class="sidebar-nav-left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>
+          <span>Modelos de documento</span>
+        </span>
+        <span class="count-pill">5</span>
+      </button>
+
+      <div class="history-scroll" id="historyList" aria-label="Historial de consultas">
+        <!-- Renderizado dinámicamente por js/app.js -->
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="user-chip" id="btnOpenAuthModal" type="button" title="Cuenta, rol RBAC y seguridad">
+          <span class="user-avatar" id="userAvatar">RE</span>
+          <span class="user-meta">
+            <strong id="userDisplayName">I.E. Simón Bolívar</strong>
+            <span id="userRolePlan">Rector/a · Plan Avanzado RAG</span>
+          </span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+
+        <div class="sidebar-footer-row">
+          <button class="btn-ghost" id="btnOpenSettings" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.86 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.65 0-1.25.4-1.51 1Z"/></svg>
+            <span>Configuración</span>
+          </button>
+
+          <button class="btn-ghost" id="btnOpenPlans" type="button" title="Planes y suscripción">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            <span>Planes</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ======================================================================
+         ÁREA PRINCIPAL
+         ====================================================================== -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="btnToggleSidebar" type="button" aria-label="Abrir menú lateral">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div class="breadcrumb">
+            <span>Consultas</span>
+            <span>›</span>
+            <strong id="activeConsultBreadcrumb">Nueva Consulta Legal</strong>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Selector de Perfil / Rol RBAC (RF-08) -->
+          <select class="role-select" id="roleSelector" aria-label="Tipo de usuario educativo">
+            <option value="rector">Perfil: Rector/a</option>
+            <option value="coordinador">Perfil: Coordinador/a Académico/a</option>
+            <option value="directiva">Perfil: Directiva</option>
+            <option value="docente">Perfil: Docente</option>
+          </select>
+
+          <!-- 3 OPCIONES PARA CAMBIAR EL ASPECTO VISUAL -->
+          <div class="theme-switcher" role="group" aria-label="Opciones de aspecto visual">
+            <button class="theme-btn active" data-set-theme="pizarron" type="button" title="Verde institucional estilo pizarrón escolar (Estándar)">
+              <span>Pizarrón</span>
+            </button>
+            <button class="theme-btn" data-set-theme="claro" type="button" title="Alto contraste, letra grande y guías claras (45-60 años / uso básico)">
+              <span>Lectura Clara</span>
+            </button>
+            <button class="theme-btn" data-set-theme="oscuro" type="button" title="Modo oscuro compacto con atajos rápidos (uso avanzado)">
+              <span>Oscuro Pro</span>
+            </button>
+          </div>
+
+          <button class="btn-outline" id="btnToggleDoc" type="button" aria-expanded="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></svg>
+            <span>Documento</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="workspace-split">
+        <!-- Columna de Consulta IA (RF-01, RF-02, RF-03) -->
+        <section class="chat-column" aria-label="Espacio de consulta jurídica">
+          <div class="chat-scroll" id="chatScroll">
+            <div class="center-container">
+              <!-- Vista inicial cuando no hay mensajes en la consulta activa -->
+              <div id="welcomeView">
+                <div class="welcome-hero">
+                  <div class="date-eyebrow" id="todayDateLabel">Lunes, 30 de noviembre de 2026</div>
+                  <h1 class="hero-title">Asesoría jurídica para instituciones educativas</h1>
+                  <p class="hero-subtitle">
+                    Prepare resoluciones, actos administrativos y procesos de convivencia escolar a partir de modelos institucionales, o formule una consulta sobre normativa educativa colombiana.
+                  </p>
+
+                  <!-- Ayuda amigable que aparece automáticamente en Lectura Clara -->
+                  <div class="accessible-guide">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                    <div>
+                      <strong>Guía rápida (Modo Lectura Clara):</strong><br/>
+                      1. Elija un modelo de documento abajo o escriba su situación con sus propias palabras en el recuadro inferior.<br/>
+                      2. Si necesita subir un acta o soporte con datos de estudiantes, use <strong>Adjuntar</strong> (se cifra automáticamente).<br/>
+                      3. Pulse el botón verde <strong>Enviar</strong> para recibir orientación legal y generar el documento oficial.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="section-header">
+                  <span class="section-label">Modelos de documento</span>
+                  <button class="link-btn" id="btnViewAllTemplates" type="button">Ver todos (5)</button>
+                </div>
+
+                <button class="template-card" id="featuredTemplateCard" type="button">
+                  <div>
+                    <div class="template-category">Derecho Educativo &amp; Convivencia Escolar</div>
+                    <h2 class="template-title">Proceso Disciplinario Estudiantil (Apertura, Pliego de Cargos y Resolución)</h2>
+                    <p class="template-desc">
+                      Expediente formal formativo, preventivo y correctivo conforme a la Ley 115/1994, Ley 1098/2006, Ley 1620/2013 y Decreto 1075/2015.
+                    </p>
+                  </div>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;color:var(--text-muted)"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+
+              <!-- Hilo de mensajes (RF-03 Contexto individual) -->
+              <div class="thread-messages" id="threadMessages" style="display:none;"></div>
+            </div>
+          </div>
+
+          <!-- Caja de entrada de consulta (RF-01) -->
+          <div class="composer-wrap">
+            <div class="composer-box">
+              <div class="attachment-strip" id="attachmentStrip" style="display:none;"></div>
+
+              <textarea
+                id="promptInput"
+                class="composer-textarea"
+                placeholder="Describa la consulta o el documento que necesita preparar"
+                aria-label="Describa la consulta o el documento que necesita preparar"
+              ></textarea>
+
+              <div class="composer-toolbar">
+                <div class="composer-tools-left">
+                  <input type="file" id="hiddenFileInput" hidden accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg" />
+                  <button class="btn-outline" id="btnAttach" type="button">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                    <span>Adjuntar</span>
+                  </button>
+
+                  <button class="btn-outline" id="btnOpenTemplatesComposer" type="button">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                    <span>Modelos</span>
+                  </button>
+
+                  <span class="security-pill" title="RF-14 / RF-15: Cifrado antes de persistir y protección de datos de menores">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <span>Cifrado E2E · Menores</span>
+                  </span>
+                </div>
+
+                <!-- RF-10: Botón verde con tipografía blanca -->
+                <button class="btn-primary-green" id="btnSend" type="button">
+                  <span>Enviar</span>
+                  <span aria-hidden="true">↵</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="composer-hints">
+              <div class="pro-shortcut-only">
+                <kbd>Enter</kbd> enviar · <kbd>Shift</kbd> + <kbd>Enter</kbd> nueva línea · <kbd>Ctrl</kbd> + <kbd>K</kbd> buscar
+              </div>
+              <div>Contenido orientativo; requiere revisión profesional.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel lateral derecho: Documento Jurídico Generado (RF-05 RAG) -->
+        <aside class="doc-drawer" id="docDrawer" aria-label="Vista previa de documento legal">
+          <div class="doc-drawer-header">
+            <div>
+              <strong style="font-size:14px;display:block;">Documento Jurídico (RAG)</strong>
+              <span id="docAccessBadge" style="font-size:11.5px;color:var(--accent-chalk);">Plan Avanzado activo · Listo para firma</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn-outline" id="btnCopyDoc" type="button">Copiar</button>
+              <button class="btn-primary-green" id="btnPrintDoc" type="button" style="height:32px;padding:0 10px;font-size:12.5px;">Imprimir / PDF</button>
+            </div>
+          </div>
+          <div class="doc-drawer-body">
+            <article class="legal-paper" id="legalPaper">
+              <h3>Borrador de Documento Institucional</h3>
+              <div class="doc-sub">República de Colombia · Sector Educativo · Generado con Tiza.ia</div>
+              <p>Seleccione uno de los <strong>5 modelos</strong> o formule una consulta jurídica para estructurar automáticamente la resolución, acta o acto administrativo con soporte normativo colombiano.</p>
+              <h4>Marco Normativo Base</h4>
+              <ul>
+                <li>Constitución Política de Colombia (Arts. 23, 29, 44, 67).</li>
+                <li>Ley 115 de 1994 (Ley General de Educación).</li>
+                <li>Ley 1098 de 2006 (Código de Infancia y Adolescencia).</li>
+                <li>Ley 1620 de 2013 y Decreto 1075 de 2015 (Convivencia Escolar).</li>
+              </ul>
+            </article>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: MODELOS DE DOCUMENTO (5)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modalTemplates" role="dialog" aria-modal="true" aria-labelledby="modalTemplatesTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTemplatesTitle">Modelos de Documento Jurídico (5)</h2>
+        <button class="btn-ghost" data-close-modal="modalTemplates" type="button">Cerrar ✕</button>
+      </div>
+      <div id="templatesModalList" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: IDENTIDAD, ROLES Y SEGURIDAD (RF-06, RF-07, RF-08, RF-09, RNF-02)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modalAuth" role="dialog" aria-modal="true" aria-labelledby="modalAuthTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalAuthTitle">Cuenta Institucional, Rol y Seguridad (IAM)</h2>
+        <button class="btn-ghost" data-close-modal="modalAuth" type="button">Cerrar ✕</button>
+      </div>
+      <form id="authForm">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="authUserName">Nombre completo</label>
+            <input id="authUserName" type="text" value="Carlos Mendoza" required />
+          </div>
+          <div class="form-field">
+            <label for="authInstitution">Institución educativa</label>
+            <input id="authInstitution" type="text" value="I.E. Simón Bolívar" required />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="authEmail">Correo institucional</label>
+            <input id="authEmail" type="email" value="rectoria@iesimonbolivar.edu.co" required />
+          </div>
+          <div class="form-field">
+            <label for="authRole">Rol RBAC</label>
+            <select id="authRole">
+              <option value="rector">Rector/a (Acceso total + Resoluciones)</option>
+              <option value="coordinador">Coordinador/a Académico/a</option>
+              <option value="directiva">Directivo/a Administrativo/a</option>
+              <option value="docente">Docente</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="authStandard">Estándar de autenticación (RNF-02)</label>
+          <select id="authStandard">
+            <option value="auth0">Nivel Avanzado: Auth0 + OAuth 2.0 (Recomendado)</option>
+            <option value="jwt">Nivel Intermedio: JWT firmado (Bearer Token)</option>
+            <option value="hash">Nivel Básico: Hash robusto (BCrypt/Argon2)</option>
+          </select>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px;">
+          <button class="btn-outline" data-close-modal="modalAuth" type="button">Cancelar</button>
+          <button class="btn-primary-green" type="submit">Guardar sesión segura</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: SUSCRIPCIONES Y PASARELA DE PAGOS (RF-12, RF-13, RNF-03)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modalPlans" role="dialog" aria-modal="true" aria-labelledby="modalPlansTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalPlansTitle">Planes de Suscripción SaaS (COP)</h2>
+        <button class="btn-ghost" data-close-modal="modalPlans" type="button">Cerrar ✕</button>
+      </div>
+      <p style="margin-top:0;color:var(--text-secondary);font-size:0.92em;">
+        El pago se delega a pasarelas certificadas (<strong>PSE / Stripe</strong>) bajo cumplimiento PCI (RNF-03): Tiza.ia no almacena datos de tarjetas ni cuentas bancarias.
+      </p>
+      <div class="plan-grid">
+        <div class="plan-card" id="cardPlanBasico">
+          <div>
+            <strong style="font-size:16px;">Plan Básico</strong>
+            <div class="plan-price">$20.000 <span style="font-size:13px;font-weight:500;">COP / mes</span></div>
+            <ul style="padding-left:18px;font-size:0.88em;color:var(--text-secondary);">
+              <li>Consultas jurídicas con agentes de IA estándar.</li>
+              <li>Historial individual cifrado y búsqueda.</li>
+              <li>Orientación en Ley 115 y Ley 1620.</li>
+            </ul>
+          </div>
+          <button class="btn-outline" type="button" data-select-plan="basico">Seleccionar Plan Básico</button>
+        </div>
+
+        <div class="plan-card active-plan" id="cardPlanAvanzado">
+          <div>
+            <strong style="font-size:16px;">Plan Avanzado / RAG</strong>
+            <div class="plan-price">$100.000 <span style="font-size:13px;font-weight:500;">COP / mes</span></div>
+            <ul style="padding-left:18px;font-size:0.88em;color:var(--text-secondary);">
+              <li>Base de conocimiento jurídico anonimizada (RAG).</li>
+              <li>Generación automatizada de resoluciones rectorales y actos.</li>
+              <li>Soporte completo para los 5 modelos institucionales.</li>
+            </ul>
+          </div>
+          <button class="btn-primary-green" type="button" data-select-plan="avanzado">Activar vía PSE / Stripe</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: CONFIGURACIÓN VISUAL Y ACCESIBILIDAD
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modalSettings" role="dialog" aria-modal="true" aria-labelledby="modalSettingsTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalSettingsTitle">Aspecto Visual y Preferencias de Usuario</h2>
+        <button class="btn-ghost" data-close-modal="modalSettings" type="button">Cerrar ✕</button>
+      </div>
+      <p style="margin-top:0;color:var(--text-secondary);font-size:0.92em;">
+        Elija la apariencia que mejor se adapte a su edad, rol institucional y comodidad tecnológica (entre 25 y 60 años):
+      </p>
+      <div class="theme-cards-grid">
+        <button class="theme-option-card" data-set-theme="pizarron" type="button">
+          <div class="swatch-bar">
+            <span style="flex:1;background:#0b1a12;"></span>
+            <span style="flex:1;background:#102419;"></span>
+            <span style="flex:1;background:#15803d;"></span>
+          </div>
+          <strong>1. Pizarrón Clásico</strong>
+          <span style="font-size:12px;color:var(--text-secondary);">Identidad escolar verde institucional. Ideal para rectores y directivas.</span>
+        </button>
+
+        <button class="theme-option-card" data-set-theme="claro" type="button">
+          <div class="swatch-bar">
+            <span style="flex:1;background:#e9f0ea;"></span>
+            <span style="flex:1;background:#ffffff;"></span>
+            <span style="flex:1;background:#14532d;"></span>
+          </div>
+          <strong>2. Lectura Clara</strong>
+          <span style="font-size:12px;color:var(--text-secondary);">Alto contraste, letra grande (17px) y guías paso a paso para 45–60 años o nivel básico.</span>
+        </button>
+
+        <button class="theme-option-card" data-set-theme="oscuro" type="button">
+          <div class="swatch-bar">
+            <span style="flex:1;background:#111216;"></span>
+            <span style="flex:1;background:#202228;"></span>
+            <span style="flex:1;background:#15803d;"></span>
+          </div>
+          <strong>3. Estudio Oscuro Pro</strong>
+          <span style="font-size:12px;color:var(--text-secondary);">Diseño compacto oscuro con atajos de teclado para usuarios avanzados.</span>
+        </button>
+      </div>
+
+      <div class="form-field" style="margin-top:14px;">
+        <label for="apiEndpointInput">Endpoint API REST Backend (RNF-05 Desacoplado)</label>
+        <input id="apiEndpointInput" type="url" value="/api/v1/consultas" />
+      </div>
+      <div style="display:flex;justify-content:flex-end;">
+        <button class="btn-primary-green" data-close-modal="modalSettings" type="button">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

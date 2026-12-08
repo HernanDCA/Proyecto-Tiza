@@ -1,0 +1,139 @@
+/* ==========================================================================
+   TIZA.IA — SISTEMA DE DISEÑO ADAPTATIVO (3 MODOS VISUALES)
+   RF-10 (Guía "Pizarrón Escolar") & RF-11 (Preservación de Arquitectura)
+   ========================================================================== */
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --sidebar-width: 280px;
+  --transition: 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Tokens base (Pizarrón Clásico por defecto - RF-10) */
+  --bg-app: #102419;
+  --bg-sidebar: #0b1a12;
+  --bg-surface: #163223;
+  --bg-surface-hover: #1d402d;
+  --bg-input: #142c1f;
+  --bg-badge: #1e4630;
+  --bg-doc-paper: #ffffff;
+  --text-doc-paper: #17201b;
+
+  --text-primary: #f1f7f3;
+  --text-secondary: #b7d1c1;
+  --text-muted: #86a894;
+  --border-subtle: rgba(232, 246, 237, 0.12);
+  --border-strong: rgba(232, 246, 237, 0.24);
+
+  /* RF-10: Botones verdes con tipografía blanca */
+  --btn-green-bg: #15803d;
+  --btn-green-hover: #16a34a;
+  --btn-green-text: #ffffff;
+
+  --accent-chalk: #86efac;
+  --accent-warn: #fbbf24;
+  --accent-info: #6ee7b7;
+  --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.35);
+
+  /* Escala tipográfica base */
+  --fs-base: 15px;
+  --fs-title: 32px;
+  --fs-card-title: 15.5px;
+  --control-height: 40px;
+  --composer-min-h: 96px;
+}
+
+/* --------------------------------------------------------------------------
+   OPCIÓN 1: PIZARRÓN CLÁSICO (Rectores / Directivas / Identidad RF-10)
+   -------------------------------------------------------------------------- */
+html[data-theme="pizarron"] {
+  --bg-app: #102419;
+  --bg-sidebar: #0b1a12;
+  --bg-surface: #163223;
+  --bg-surface-hover: #1d402d;
+  --bg-input: #132b1e;
+  --bg-badge: #1f4731;
+  --text-primary: #f3f8f5;
+  --text-secondary: #bfd8c8;
+  --text-muted: #89ac97;
+  --border-subtle: rgba(226, 245, 233, 0.13);
+  --border-strong: rgba(226, 245, 233, 0.25);
+  --btn-green-bg: #15803d;
+  --btn-green-hover: #16a34a;
+  --btn-green-text: #ffffff;
+  --accent-chalk: #86efac;
+  --fs-base: 15px;
+  --fs-title: 32px;
+  --control-height: 40px;
+}
+
+/* --------------------------------------------------------------------------
+   OPCIÓN 2: LECTURA CLARA / ACCESIBLE (45-60 años / Uso Básico)
+   Alto contraste, letra amplia, botones más altos, ayudas explícitas.
+   -------------------------------------------------------------------------- */
+html[data-theme="claro"] {
+  --bg-app: #f5f8f5;
+  --bg-sidebar: #e9f0ea;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #eef5ef;
+  --bg-input: #ffffff;
+  --bg-badge: #dcfce7;
+  --text-primary: #0f2417;
+  --text-secondary: #2c4a37;
+  --text-muted: #4b6b57;
+  --border-subtle: #c8dacd;
+  --border-strong: #8fb39b;
+  --btn-green-bg: #14532d;
+  --btn-green-hover: #166534;
+  --btn-green-text: #ffffff;
+  --accent-chalk: #15803d;
+  --accent-warn: #b45309;
+  --accent-info: #166534;
+  --shadow-elevated: 0 10px 28px rgba(15, 36, 23, 0.12);
+
+  --fs-base: 17px;
+  --fs-title: 34px;
+  --fs-card-title: 17.5px;
+  --control-height: 46px;
+  --composer-min-h: 112px;
+}
+
+/* --------------------------------------------------------------------------
+   OPCIÓN 3: ESTUDIO OSCURO PRO (25-40 años / Usuario Avanzado)
+   Fiel al estilo oscuro compacto de tiza.pro con acentos Tiza.ia.
+   -------------------------------------------------------------------------- */
+html[data-theme="oscuro"] {
+  --bg-app: #17181c;
+  --bg-sidebar: #111216;
+  --bg-surface: #202228;
+  --bg-surface-hover: #282b33;
+  --bg-input: #1e2026;
+  --bg-badge: #1b3326;
+  --text-primary: #eceef2;
+  --text-secondary: #b0b6c3;
+  --text-muted: #7c8494;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --btn-green-bg: #15803d;
+  --btn-green-hover: #16a34a;
+  --btn-green-text: #ffffff;
+  --accent-chalk: #4ade80;
+  --fs-base: 14px;
+  --fs-title: 30px;
+  --fs-card-title: 15px;
+  --control-height: 36px;
+  --composer-min-h: 88px;
+}
+
+/* Reglas adaptativas según modo visual */
+html[data-theme="claro"] .accessible-guide {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+html[data-theme="claro"] .pro-shortcut-only {
+  display: none;
+}
